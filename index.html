@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Designer's Web | Premium Sweaters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <style>
+      /* Add colors to the hero swatches */
+      .swatch-white { background-color: #f8f8f4; }
+      .swatch-blue { background-color: #5f8fc3; }
+      .swatch-green { background-color: #4b7c5b; }
+      .swatch-black { background-color: #1f2937; }
+      .swatch-navy { background-color: #1d4ed8; }
+      .swatch-red { background-color: #dc2626; }
+      .swatch-brown { background-color: #78350f; }
+      .swatch-grey { background-color: #6b7280; }
+      .swatch-maroon { background-color: #881337; }
+      .swatch-sky-blue { background-color: #87ceeb; }
+      .swatch-yellow { background-color: #facc15; }
+      .swatch-dark-green { background-color: #065f46; }
+
+      /* New styles for the sticky cart */
+      .content-wrapper {
+        display: flex;
+        flex-direction: column; /* Default to column on small screens */
+        gap: 20px; /* Space between main content and cart */
+        padding: 20px; /* Add some padding around content */
+      }
+
+      @media (min-width: 1024px) { /* Apply flex layout on larger screens */
+        .content-wrapper {
+          flex-direction: row;
+          align-items: flex-start; /* Align items to the top */
+        }
+        .main-content {
+          flex-grow: 1; /* Allow main content to take available space */
+          /* No need for margin-right if gap is used */
+        }
+        #sticky-cart-panel {
+          position: sticky;
+          top: 20px; /* Distance from the top of the viewport */
+          width: 360px; /* Made the cart a bit wider */
+          max-height: calc(100vh - 40px); /* Max height to fit viewport, with top/bottom margin */
+          overflow-y: auto; /* Enable scrolling for cart items if too many */
+          background-color: #fff;
+          border: 1px solid #e5e7eb;
+          border-radius: 8px;
+          box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+          padding: 1rem;
+          z-index: 1000; /* Ensure it's above other content */
+          transition: opacity 0.5s ease; /* Smooth transition for appearance */
+        }
+      }
+
+      /* Styling for sock preference textbox */
+      .sock-preference {
+        margin-top: 1rem;
+      }
+      .sock-preference label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+      .sock-preference-input, #modal-sock-preference {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        resize: vertical; /* Allow vertical resizing only */
+        min-height: 80px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.9rem;
+        color: #374151;
+        background-color: #f9fafb;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .sock-preference-input:focus, #modal-sock-preference:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+        outline: none;
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="hero">
+        <nav class="nav">
+          <div class="brand">Designer's Web</div>
+          <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div class="nav-links" id="nav-links">
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="#checkout-form">Checkout</a>
+          </div>
+        </nav>
+
+        <div class="hero-content">
+          <div>
+            <p class="eyebrow">School Wear Collection</p>
+            <h1>Smart school sweaters for everyday comfort and style.</h1>
+            <p class="hero-text">
+              Discover polished sweaters in white, blue, green, and black made for school days.
+            </p>
+            <a class="button" href="#shop">Shop the collection</a>
+          </div>
+          <div class="hero-card" aria-label="Featured sweater preview">
+            <div class="swatch swatch-white"></div>
+            <div class="swatch swatch-blue"></div>
+            <div class="swatch swatch-green"></div>
+            <div class="swatch swatch-black"></div>
+            <div class="swatch swatch-navy"></div>
+            <div class="swatch swatch-red"></div>
+            <div class="swatch swatch-brown"></div>
+            <div class="swatch swatch-grey"></div>
+            <div class="swatch swatch-maroon"></div>
+            <div class="swatch swatch-sky-blue"></div>
+            <div class="swatch swatch-yellow"></div>
+            <div class="swatch swatch-dark-green"></div>
+          </div>
+        </div>
+      </header>
+      
+      <div class="content-wrapper"> <!-- New wrapper for main content and cart -->
+      <main class="main-content">
+        <section class="section" id="shop">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Featured Picks</p>
+              <h2>Choose your signature color</h2>
+            </div>
+            <div class="filter-group" id="filter-group">
+              <button class="filter active" data-color="all">All</button>
+              <button class="filter" data-color="white">White</button>
+              <button class="filter" data-color="blue">Blue</button>
+              <button class="filter" data-color="green">Green</button>
+              <button class="filter" data-color="black">Black</button>
+              <button class="filter" data-color="navy blue">Navy Blue</button>
+              <button class="filter" data-color="red">Red</button>
+              <button class="filter" data-color="brown">Brown</button>
+              <button class="filter" data-color="grey">Grey</button>
+              <button class="filter" data-color="maroon">Maroon</button>
+              <button class="filter" data-color="sky blue">Sky Blue</button>
+              <button class="filter" data-color="yellow">Yellow</button>
+              <button class="filter" data-color="dark green">Dark Green</button>
+              <button class="filter" data-color="pe kit">PE Kit</button>
+            </div>
+          </div>
+          <div id="product-grid" class="product-grid"></div>
+        </section>
+
+        <section class="section about" id="about">
+          <div>
+            <p class="eyebrow">Why students love them</p>
+            <h2>School sweater style with everyday comfort.</h2>
+            <p>
+              Each sweater is designed for school days, club meetings, and cool mornings, with a polished look that feels right at home in school.
+            </p>
+          </div>
+          <div class="info-box">
+            <p>Made for everyday school wear</p>
+            <p>Comfortable fit for long school days</p>
+            <p>Limited school edition colors</p>
+          </div>
+        </section>
+      </main>      
+      <!-- The cart panel is now sticky on larger screens -->
+      <aside id="sticky-cart-panel" aria-label="Shopping cart"> 
+        <div class="cart-header">
+          <h3>Your bag</h3>
+          <span id="cart-count">0</span>
+        </div>
+        <div id="cart-items" class="cart-items">Your selected sweaters will appear here.</div>
+        <div class="cart-footer">
+          <div class="total-row">
+            <span>Total</span>
+            <strong id="cart-total">$0</strong>
+          </div>
+          <form id="checkout-form" class="checkout-form">
+            <h4>Checkout</h4>
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="tel" name="phone" placeholder="Phone number" required />
+            <input type="text" name="address" placeholder="Delivery address" required />
+            <button type="submit">Place order</button>
+          </form>
+          <p id="checkout-message" class="checkout-message"></p>
+        </div>
+      </aside>
+      </div> <!-- End of content-wrapper -->
+    </div>
+
+    <div class="modal-overlay" id="product-modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close details">×</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <section class="section badge-callout">
+      <p class="eyebrow">Personalize your school sweater</p>
+      <h3>We add school badges to your sweater.</h3>
+      <p>Just send an image to +254 712 030 911 and we’ll help you customize it.</p>
+    </section>
+
+    <footer class="footer">
+      <p>For more info call +254 712 030 911</p>
+      <p>Made by Fabian</p>
+      <div class="social-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </footer>
+
+    <script src="script.js?v=4"></script>
+  </body>
+</html>
